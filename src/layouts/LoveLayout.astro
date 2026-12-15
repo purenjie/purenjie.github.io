@@ -1,0 +1,56 @@
+---
+import '../styles/love.css'
+
+interface Props {
+  title?: string
+  description?: string
+}
+const {
+  title = '有一种浪漫的爱是浪费时间',
+  description = '蒲仁杰与黄亚菲的生活影集。记录点点滴滴，留住一起走过的日子。'
+} = Astro.props
+const current = Astro.url.pathname
+---
+
+<!doctype html>
+<html lang='zh-CN'>
+  <head>
+    <meta charset='UTF-8' />
+    <meta name='viewport' content='width=device-width, initial-scale=1' />
+    <meta name='description' content={description} />
+    <meta name='theme-color' content='#f7f5ef' />
+    <meta name='robots' content='noindex, follow' />
+    <title>{title} · HYF & PRJ</title>
+    <link rel='icon' href='/favicon/favicon.ico' />
+    <link rel='canonical' href={new URL(current, Astro.site)} />
+  </head>
+  <body data-pagefind-ignore>
+    <a class='skip-link' href='#main'>跳到正文</a>
+    <header class='site-header wrap'>
+      <a href='/love' class='brand' aria-label='我们的首页'
+        >HYF <span>&</span> PRJ<small>A LIFE TOGETHER</small></a
+      >
+      <nav aria-label='恋爱影集导航'>
+        <a href='/love' aria-current={current === '/love' ? 'page' : undefined}>序章</a>
+        <a href='/love/stories' aria-current={current.includes('/stories') ? 'page' : undefined}
+          >点点滴滴</a
+        >
+        <a href='/love/album' aria-current={current === '/love/album' ? 'page' : undefined}
+          >生活影集</a
+        >
+        <a href='/love/wishlist' aria-current={current === '/love/wishlist' ? 'page' : undefined}
+          >一起去做</a
+        >
+        <a href='/' class='back-blog'>个人博客 ↗</a>
+      </nav>
+    </header>
+    <main id='main' class='wrap'><slot /></main>
+    <footer class='site-footer wrap'>
+      <p>心生万物，四季常欢。</p>
+      <div>
+        <span>蒲仁杰 & 黄亚菲 · 自 2023.12.02 起</span><a href='/love/guestbook'>留存的祝福 ↗</a><a
+          href='/'>返回 Solejay 的博客 ↗</a>
+      </div>
+    </footer>
+  </body>
+</html>

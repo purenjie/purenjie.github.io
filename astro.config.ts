@@ -25,7 +25,7 @@ import config from './src/site.config.ts'
 export default defineConfig({
   // Top-Level Options
   // site: 'https://astro-pure.js.org',
-  site: 'https://rojoey.github.io',
+  site: 'https://solejay.cn',
   base: '',
   trailingSlash: 'never',
 
