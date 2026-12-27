@@ -1,0 +1,101 @@
+---
+import photos from '../../data/love/photos.json'
+import LoveLayout from '../../layouts/LoveLayout.astro'
+
+const years = [...new Set(photos.map((p) => p.date.slice(0, 4)))].sort().reverse()
+---
+
+<LoveLayout title='生活影集'>
+  <header class='page-title'>
+    <p class='eyebrow'>OUR DAYS, IN PICTURES</p><h1>生活影集</h1><p>
+      记录下你的最美瞬间。<br />{photos.length} 张照片，和没有被时间带走的心情。
+    </p>
+  </header>
+  {
+    years.map((year) => (
+      <section aria-labelledby={`year-${year}`}>
+        <>
+          <h2 class='album-year' id={`year-${year}`}>
+            {year}
+            <span class='year-count'>
+              {' '}
+              / {photos.filter((p) => p.date.startsWith(year)).length} 个瞬间
+            </span>
+          </h2>
+          <div class='photo-grid'>
+            {photos
+              .filter((p) => p.date.startsWith(year))
+              .map((p) => (
+                <figure>
+                  <a
+                    href={p.src}
+                    data-photo
+                    data-caption={p.caption}
+                    data-date={p.date}
+                    aria-label={`查看大图：${p.caption}`}
+                  >
+                    <img
+                      src={p.thumbnail}
+                      alt={p.caption}
+                      loading='lazy'
+                      decoding='async'
+                      width='640'
+                      height='800'
+                    />
+                  </a>
+                  <figcaption>
+                    <time datetime={p.date}>{p.date.replaceAll('-', '.')}</time>
+                    {p.caption}
+                  </figcaption>
+                </figure>
+              ))}
+          </div>
+        </>
+      </section>
+    ))
+  }
+  <dialog class='lightbox' aria-label='照片大图'>
+    <div class='dialog-bar'>
+      <span id='photo-caption'></span><button type='button' id='close-photo' autofocus
+        >关闭 ×</button>
+    </div><img id='full-photo' alt='' /><p id='photo-date'></p>
+  </dialog>
+</LoveLayout>
+<style>
+  .year-count {
+    font: 11px sans-serif;
+    color: var(--muted);
+    margin-left: 14px;
+  }
+</style>
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('.lightbox')!
+  const image = document.querySelector<HTMLImageElement>('#full-photo')!
+  const close = () => {
+    dialog.close()
+    document.body.style.overflow = ''
+  }
+  document.querySelectorAll<HTMLAnchorElement>('[data-photo]').forEach((a) =>
+    a.addEventListener('click', (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+      event.preventDefault()
+      image.src = a.href
+      image.alt = a.dataset.caption || ''
+      document.querySelector('#photo-caption')!.textContent = a.dataset.caption || ''
+      document.querySelector('#photo-date')!.textContent = a.dataset.date || ''
+      dialog.showModal()
+      document.body.style.overflow = 'hidden'
+    })
+  )
+  document.querySelector('#close-photo')!.addEventListener('click', close)
+  dialog.addEventListener('close', () => {
+    document.body.style.overflow = ''
+  })
+  dialog.addEventListener('click', (e) => {
+    if (e.target === dialog) {
+      const r = dialog.getBoundingClientRect()
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)
+        close()
+    }
+  })
+</script>

@@ -1,0 +1,27 @@
+---
+import wishes from '../../data/love/wishes.json'
+import LoveLayout from '../../layouts/LoveLayout.astro'
+---
+
+<LoveLayout title='一起去做的事'>
+  <header class='page-title'>
+    <p class='eyebrow'>A LITTLE LIST OF US</p><h1>一起去做的事</h1><p>
+      总有些惊奇的际遇，比方说当我遇见你。<br />{wishes.filter((w) => w.done).length} / {
+        wishes.length
+      } 件共同的约定已完成。
+    </p>
+  </header>
+  <ul class='wishes'>
+    {
+      wishes.map((w) => (
+        <li class={w.done ? 'done' : 'pending'}>
+          <span class='mark' aria-label={w.done ? '已完成' : '待完成'}>
+            {w.done ? '✓' : ''}
+          </span>
+          {w.text}
+        </li>
+      ))
+    }
+  </ul>
+  <p class='note'>此处保留旧站清单的完成状态，不根据文章或照片推改；每一件事，都可以慢慢更新。</p>
+</LoveLayout>

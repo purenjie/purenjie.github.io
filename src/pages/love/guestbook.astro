@@ -1,0 +1,48 @@
+---
+import messages from '../../data/love/messages.json'
+import LoveLayout from '../../layouts/LoveLayout.astro'
+---
+
+<LoveLayout title='留存的祝福'>
+  <header class='page-title'>
+    <p class='eyebrow'>WORDS WE KEEP</p><h1>留存的祝福</h1><p>在这里，留住曾经收到的问候。</p>
+  </header>
+  <div class='messages'>
+    {
+      messages.map((m) => (
+        <article>
+          <>
+            <h2>{m.name}</h2>
+            <p>{m.text}</p>
+          </>
+        </article>
+      ))
+    }
+  </div>
+  <p class='note'>这是旧站留言的静态存档，暂不提供新的留言提交。不展示访客的位置和联系信息。</p>
+</LoveLayout>
+<style>
+  .messages {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  .messages article {
+    padding: 32px;
+    border: 1px solid var(--line);
+  }
+  .messages h2 {
+    font-size: 21px;
+    margin-bottom: 20px;
+  }
+  .messages p {
+    font-size: 15px;
+    line-height: 2;
+    white-space: pre-wrap;
+  }
+  @media (max-width: 760px) {
+    .messages {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

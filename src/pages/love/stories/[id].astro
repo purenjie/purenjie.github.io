@@ -1,0 +1,29 @@
+---
+import articles from '../../../data/love/articles.json'
+import LoveLayout from '../../../layouts/LoveLayout.astro'
+
+export function getStaticPaths() {
+  return articles.map((article) => ({ params: { id: article.id }, props: { article } }))
+}
+const { article } = Astro.props
+const index = articles.findIndex((a) => a.id === article.id)
+const next = articles[index + 1]
+---
+
+<LoveLayout title={article.title} description={article.excerpt}>
+  <article class='reading'>
+    <header class='page-title'>
+      <p class='eyebrow'>LETTERS TO YOU · {String(articles.length - index).padStart(2, '0')}</p><h1>
+        {article.title}
+      </h1><p>
+        {article.author} · <time datetime={article.date}>{article.date.replaceAll('-', '.')}</time>
+      </p>
+    </header>
+    <div class='article-body' set:html={article.html} />
+    <footer class='reading-footer'>
+      <a href='/love/stories'>← 所有文字</a>{
+        next && <a href={`/love/stories/${next.id}`}>下一篇 · {next.title} →</a>
+      }
+    </footer>
+  </article>
+</LoveLayout>

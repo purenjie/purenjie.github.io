@@ -1,0 +1,30 @@
+---
+import articles from '../../../data/love/articles.json'
+import LoveLayout from '../../../layouts/LoveLayout.astro'
+---
+
+<LoveLayout title='点点滴滴'>
+  <header class='page-title'>
+    <p class='eyebrow'>LETTERS TO YOU</p><h1>点点滴滴</h1><p>有人愿意听你碎碎念念也很浪漫。</p>
+  </header>
+  <ul class='article-list'>
+    {
+      articles.map((a) => (
+        <li>
+          <a href={`/love/stories/${a.id}`}>
+            <>
+              <time datetime={a.date}>{a.date.replaceAll('-', '.')}</time>
+              <div>
+                <>
+                  <h3>{a.title}</h3>
+                  <p>{a.excerpt}…</p>
+                </>
+              </div>
+              <span aria-hidden='true'>↗</span>
+            </>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</LoveLayout>
